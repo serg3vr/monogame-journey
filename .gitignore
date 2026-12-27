@@ -56,5 +56,6 @@ CodeCoverage/
 TestResult.xml
 nunit-*.xml
 
-# FlappyBird TODO tracking
+# Per-game working notes, kept local on purpose
 */TODO.md
+*/REVIEW.md
