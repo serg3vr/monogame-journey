@@ -34,6 +34,7 @@ public class GameScene : Scene
 
     private Panel _panel;
     private Text _gameOverText;
+    private Text _pauseText;
     private Button _restartButton;
     private Text _youWonText;
 
@@ -98,6 +99,12 @@ public class GameScene : Scene
         _gameOverText.Scale = Vector2.One * scale;
         _gameOverText.Value = text;
 
+        text = "PAUSE";
+        stringSize = _mediumFont.MeasureString(text) * scale;
+        _pauseText = new Text(_mediumFont, new Vector2(Globals.ScreenWidth / 2 - stringSize.X / 2, 100));
+        _pauseText.Scale = Vector2.One * scale;
+        _pauseText.Value = text;
+
         text = "YOU WON";
         stringSize = _mediumFont.MeasureString(text) * scale;
         _youWonText = new Text(_mediumFont, new Vector2(Globals.ScreenWidth / 2 - stringSize.X / 2, 100));
@@ -141,7 +148,7 @@ public class GameScene : Scene
         KeyboardState ks = Keyboard.GetState();
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-        if (_isGameOver || _youWon) {
+        if (_isGameOver || _youWon || _isPause) {
             _restartButton.Update();
             return;
         }
@@ -284,6 +291,12 @@ public class GameScene : Scene
         if (_isGameOver) {
             _panel.Draw(SpriteBatch);
             _gameOverText.Draw(SpriteBatch);
+            _restartButton.Draw(SpriteBatch);
+        }
+
+        if (_isPause) {
+            _panel.Draw(SpriteBatch);
+            _pauseText.Draw(SpriteBatch);
             _restartButton.Draw(SpriteBatch);
         }
 
