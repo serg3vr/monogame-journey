@@ -146,6 +146,15 @@ public class GameScene : Scene
             return;
         }
 
+        if (ks.IsKeyDown(Keys.P) && !_previousKeyboardState.IsKeyDown(Keys.P)) {
+            _isPause = !_isPause;
+        }
+
+        if (_isPause) {
+            _previousKeyboardState = ks;
+            return;
+        }
+
         _moveTimer += dt;
 
         if (_moveTimer >= 0.1f) {
