@@ -144,24 +144,24 @@ public class GameScene : Scene
         _bird.SpriteColor = Color.Yellow;
         _bird.Speed = 1f;
 
-        var size = GetNextGap();
-        var otherSize = 11 - size - 3;
+        var topBlocks = GetRandomTopBlocks();
+        var bottomBlocks = GetBottomBlocks(topBlocks);
 
         var initialX = 256;
 
-        var pipe1 = new Pipe(_texture, new Vector2(initialX + 100, 0), new Vector2(PIPE_WIDTH, size * 64));
+        var pipe1 = new Pipe(_texture, new Vector2(initialX + 100, 0), new Vector2(PIPE_WIDTH, topBlocks * 64));
         pipe1.SpriteColor = Color.Green;
-        var pipe2 = new Pipe(_texture, new Vector2(initialX + 100, Globals.ScreenHeight - otherSize * 64), new Vector2(PIPE_WIDTH, otherSize * 64));
+        var pipe2 = new Pipe(_texture, new Vector2(initialX + 100, Globals.ScreenHeight - bottomBlocks * 64), new Vector2(PIPE_WIDTH, bottomBlocks * 64));
         pipe2.SpriteColor = Color.Green;
         _pipes.Add(pipe1);
         _pipes.Add(pipe2);
 
-        size = GetNextGap();
-        otherSize = 11 - size - 3;
+        topBlocks = GetRandomTopBlocks();
+        bottomBlocks = GetBottomBlocks(topBlocks);
 
-        var pipe3 = new Pipe(_texture, new Vector2(initialX + 356, 0), new Vector2(PIPE_WIDTH, size * 64));
+        var pipe3 = new Pipe(_texture, new Vector2(initialX + 356, 0), new Vector2(PIPE_WIDTH, topBlocks * 64));
         pipe3.SpriteColor = Color.Green;
-        var pipe4 = new Pipe(_texture, new Vector2(initialX + 356, Globals.ScreenHeight - otherSize * 64), new Vector2(PIPE_WIDTH, otherSize * 64));
+        var pipe4 = new Pipe(_texture, new Vector2(initialX + 356, Globals.ScreenHeight - bottomBlocks * 64), new Vector2(PIPE_WIDTH, bottomBlocks * 64));
         pipe4.SpriteColor = Color.Green;
         _pipes.Add(pipe4);
         _pipes.Add(pipe3);
@@ -169,6 +169,12 @@ public class GameScene : Scene
         _scoreText = new Text(_hudFont, new Vector2(Globals.ScreenWidth /2, 100));
         _scoreText.Scale = Vector2.One * scale;
         _scoreText.Content = _score.ToString();
+    }
+
+    private int GetBottomBlocks(int size)
+    {
+        // return 11 - size - 3;
+        return 7 - size;
     }
 
     public override void Update(GameTime gameTime)
@@ -217,23 +223,23 @@ public class GameScene : Scene
         }
 
         if (_pipes[0].Bounds.Right < 0) {
-            var size = GetNextGap();
-            var otherSize = 11 - size - 3;
+            var topBlocks = GetRandomTopBlocks();
+            var bottomBlocks = GetBottomBlocks(topBlocks);
             _pipes[0].Position = new Vector2(Globals.ScreenWidth + _pipes[0].Bounds.Width, 0);
-            _pipes[0].Size = new Vector2(PIPE_WIDTH, size * 64);
+            _pipes[0].Size = new Vector2(PIPE_WIDTH, topBlocks * 64);
 
-            _pipes[1].Position = new Vector2(Globals.ScreenWidth + _pipes[1].Bounds.Width, Globals.ScreenHeight - otherSize * 64);
-            _pipes[1].Size = new Vector2(PIPE_WIDTH, otherSize * 64);
+            _pipes[1].Position = new Vector2(Globals.ScreenWidth + _pipes[1].Bounds.Width, Globals.ScreenHeight - bottomBlocks * 64);
+            _pipes[1].Size = new Vector2(PIPE_WIDTH, bottomBlocks * 64);
         }
 
         if (_pipes[2].Bounds.Right < 0) {
-            var size = GetNextGap();
-            var otherSize = 11 - size - 3;
+            var topBlocks = GetRandomTopBlocks();
+            var bottomBlocks = GetBottomBlocks(topBlocks);
             _pipes[2].Position = new Vector2(Globals.ScreenWidth + _pipes[2].Bounds.Width, 0);
-            _pipes[2].Size = new Vector2(PIPE_WIDTH, size * 64);
+            _pipes[2].Size = new Vector2(PIPE_WIDTH, topBlocks * 64);
 
-            _pipes[3].Position = new Vector2(Globals.ScreenWidth + _pipes[3].Bounds.Width, Globals.ScreenHeight - otherSize * 64);
-            _pipes[3].Size = new Vector2(PIPE_WIDTH, otherSize * 64);
+            _pipes[3].Position = new Vector2(Globals.ScreenWidth + _pipes[3].Bounds.Width, Globals.ScreenHeight - bottomBlocks * 64);
+            _pipes[3].Size = new Vector2(PIPE_WIDTH, bottomBlocks * 64);
         }
 
         var wasCollision = false;
@@ -294,7 +300,7 @@ public class GameScene : Scene
         SpriteBatch.End();
     }
 
-    private int GetNextGap()
+    private int GetRandomTopBlocks()
     {
         return _random.Next(2, 7);
     }
