@@ -25,12 +25,6 @@ public class GameScene : Scene
         _ => 100,
     };
 
-    private static int HealthForSize(float size) => size switch {
-        >= 128 => 3,
-        >= 64 => 2,
-        _ => 1,
-    };
-
     private Texture2D _texture;
     private SpriteFont _smallFont;
 
@@ -203,7 +197,6 @@ public class GameScene : Scene
                 _spaceship.IsInvulnerable = true;
 
                 asteroid.ShouldBeDeleted = true;
-                asteroid.Health -= 1;
                 _score += ScoreForSize(asteroid.Size.X);
                 _scoreText.Value = _score.ToString();
                 CreateChildAsteroids(asteroid);
@@ -220,7 +213,6 @@ public class GameScene : Scene
                     bullet.ShouldBeDeleted = true;
 
                     asteroid.ShouldBeDeleted = true;
-                    asteroid.Health -= 1;
                     _score += ScoreForSize(asteroid.Size.X);
                     _scoreText.Value = _score.ToString();
                     CreateChildAsteroids(asteroid);
@@ -258,12 +250,10 @@ public class GameScene : Scene
 
             var obj = new Asteroid(_texture, asteroid.Position, childSize, rotationPlus);
             obj.Speed = asteroid.Speed * 1.5f;
-            obj.Health = HealthForSize(childSize.X);
             _asteroidsToAdd.Add(obj);
 
             var obj2 = new Asteroid(_texture, asteroid.Position, childSize, rotationMinus);
             obj2.Speed = asteroid.Speed * 1.5f;
-            obj2.Health = HealthForSize(childSize.X);
             _asteroidsToAdd.Add(obj2);
         }
     }
@@ -280,7 +270,6 @@ public class GameScene : Scene
 
         foreach (var al in _asteroidList) {
             al.Draw(SpriteBatch);
-            // SpriteBatch.DrawString(_smallFont, $"HP: {al.Health}", new Vector2(al.Bounds.Left, al.Bounds.Top), Color.Red);
         }
 
         if (_isGameOver) {
