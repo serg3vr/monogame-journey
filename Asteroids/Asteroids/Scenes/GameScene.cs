@@ -16,7 +16,7 @@ public class GameScene : Scene
 {
     private static readonly Random _random = new();
     private float _usableScreenWidth;
-    private const int TOTAL_ASTEROIDS = 1;
+    private const int TOTAL_ASTEROIDS = 4;
     private const float MIN_ASTEROID_SIZE = 32f;
 
     private static int ScoreForSize(float size) => size switch {
@@ -124,9 +124,19 @@ public class GameScene : Scene
         _scoreText.Value = _score.ToString();
 
         for (int i = 0; i < TOTAL_ASTEROIDS; i++) {
-            var asteroidPos = new Vector2(_random.Next(0, Globals.ScreenWidth), _random.Next(0, Globals.ScreenHeight));
+            var rect = new Rectangle(
+                _random.Next(0, Globals.ScreenWidth), 
+                _random.Next(0, Globals.ScreenHeight),
+                128,
+                128
+            );
+            while (rect.Intersects(_spaceship.Bounds)) {
+                rect.X = _random.Next(0, Globals.ScreenWidth);
+                rect.Y = _random.Next(0, Globals.ScreenHeight);
+            }
+
             var asteroidRot = _random.Next(0, 40);
-            var obj = new Asteroid(_texture, asteroidPos, new Vector2(128, 128), asteroidRot);
+            var obj = new Asteroid(_texture, rect, asteroidRot);
             obj.Speed = 30f;
             _asteroidList.Add(obj);
         }

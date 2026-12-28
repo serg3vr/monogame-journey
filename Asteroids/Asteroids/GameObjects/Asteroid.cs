@@ -22,6 +22,16 @@ public class Asteroid : Sprite
         Velocity = direction;
     }
 
+    public Asteroid(Texture2D texture, Rectangle posSize, float rotation)
+    : base(texture, new Vector2(posSize.X, posSize.Y), new Vector2(posSize.Width, posSize.Height))
+    {
+        Rotation = rotation;
+        ShouldBeDeleted = false;
+
+        var direction = Vector2.Transform(Direction.Up, Matrix.CreateRotationZ(Rotation));
+        Velocity = direction;
+    }
+
     public void Update(GameTime gameTime)
     {
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;

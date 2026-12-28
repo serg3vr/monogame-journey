@@ -12,7 +12,7 @@ Cada juego es **autocontenido**: su propio `.slnx`, `.csproj` y `Content/`, sin 
 | 2 | [Snake](Snake/) | ✅ Terminado | Grid, movimiento por celdas, power-ups | `dotnet run --project Snake/Snake` |
 | 3 | [Breakout](Breakout/) | ✅ Terminado | Niveles de ladrillos, power-ups, vidas | `dotnet run --project Breakout/Breakout` |
 | 4 | [FlappyBird](FlappyBird/) | 🚧 En curso | Gravedad, obstáculos, scroll — ver su [README](FlappyBird/README.md) | `dotnet run --project FlappyBird/FlappyBird` |
-| 5 | [Asteroids](Asteroids/) | 🚧 En curso | Rotación, física simple, wrap-around — ver su `REVIEW.md` | `dotnet run --project Asteroids/Asteroids` |
+| 5 | [Asteroids](Asteroids/) | 🚧 En curso | Rotación, física simple, wrap-around — ver su [README](Asteroids/README.md) | `dotnet run --project Asteroids/Asteroids` |
 
 Comandos desde la raíz del repo. Nota: `Pong` conserva un layout interno más viejo (`Sprite.cs` en `Core/`, escenas divididas) — es el registro de cómo empezó todo, no lo ajusto a propósito.
 
