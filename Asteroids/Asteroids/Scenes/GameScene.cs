@@ -16,7 +16,7 @@ public class GameScene : Scene
 {
     private static readonly Random _random = new();
     private float _usableScreenWidth;
-    private const int TOTAL_ASTEROIDS = 4;
+    private const int TOTAL_ASTEROIDS = 1;
     private const float MIN_ASTEROID_SIZE = 32f;
 
     private static int ScoreForSize(float size) => size switch {
@@ -294,7 +294,7 @@ public class GameScene : Scene
             _restartButton.Draw(SpriteBatch);
         }
 
-        if (_isPause) {
+        if (_isPause && !_isGameOver && !_youWon) {
             _panel.Draw(SpriteBatch);
             _pauseText.Draw(SpriteBatch);
             _restartButton.Draw(SpriteBatch);

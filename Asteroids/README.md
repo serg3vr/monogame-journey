@@ -11,6 +11,7 @@ Controlás una nave que rota y se impulsa por el espacio, dispara balas y destru
 | `A` / `D` | Girar la nave (izquierda / derecha) |
 | `W` | Propulsar hacia adelante |
 | `Espacio` | Disparar |
+| `P` | Pausar / reanudar |
 | `Escape` | Salir del juego |
 | Clic en **Restart** | Reiniciar la partida tras un Game Over o una victoria |
 
