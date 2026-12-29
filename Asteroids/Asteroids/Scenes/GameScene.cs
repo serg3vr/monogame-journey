@@ -39,7 +39,6 @@ public class GameScene : Scene
     private Button _restartButton;
     private Text _youWonText;
 
-    // private float _moveTimer;
     private SpriteFont _mediumFont;
 
     private Spaceship _spaceship;
@@ -52,12 +51,13 @@ public class GameScene : Scene
     private static readonly float _maxVelocity = 150f;
 
     private List<Bullet> _bulletlist;
+    private int _bulletSize = 8;
     private Vector2 _bulletSpawnPos;
+    private int _bulletsFired = 0;
     private List<Asteroid> _asteroidList;
     private List<Asteroid> _asteroidsToAdd;
 
     private int lives = 3;
-    private int _bulletsFired = 0;
 
     public GameScene(
         ContentManager contentManager,
@@ -91,7 +91,7 @@ public class GameScene : Scene
         _smallFont = ContentManager.Load<SpriteFont>("fonts/small");
         _mediumFont = ContentManager.Load<SpriteFont>("fonts/medium");
 
-        _panel = new Panel(_texture, _smallFont, new Rectangle((int)_usableScreenWidth, 32, (int)_usableScreenWidth * 4, (int)_usableScreenWidth * 2));
+        _panel = new Panel(_texture, new Rectangle((int)_usableScreenWidth, 32, (int)_usableScreenWidth * 4, (int)_usableScreenWidth * 2));
         _restartButton = new Button(_texture, _mediumFont, new Rectangle(Globals.ScreenWidth / 2 - 140 / 2, 240, 140, 60), "Restart");
 
         var scale = 2;
@@ -165,12 +165,6 @@ public class GameScene : Scene
             return;
         }
 
-        // _moveTimer += dt;
-
-        // if (_moveTimer >= 0.1f) {
-        //     _moveTimer = 0f;
-        // }
-
         if (ks.IsKeyDown(Keys.A)) {
             _spaceship.Rotation -= 10 * dt;
         }
@@ -181,8 +175,8 @@ public class GameScene : Scene
 
         var forwardDirection = Vector2.Transform(Direction.Up, Matrix.CreateRotationZ(_spaceship.Rotation));
 
-        var center = (_spaceship.Position - new Vector2(4, 4)) + _spaceship.Size * 0.5f;
-        _bulletSpawnPos = center + forwardDirection * (_spaceship.Size.Y * 0.5f);
+        var centerPos = _spaceship.Bounds.Center.ToVector2() - new Vector2(_bulletSize / 2, _bulletSize / 2);
+        _bulletSpawnPos = centerPos + forwardDirection * (_spaceship.Size.Y * 0.5f);
 
         if (ks.IsKeyDown(Keys.W)) {
             _spaceship.Acceleration = forwardDirection * _accelerationForce;
@@ -191,9 +185,9 @@ public class GameScene : Scene
             _spaceship.Velocity *= MathF.Pow(0.01f, dt);
         }
 
-        if (_bulletsFired < MAX_BULLETS) {
+        if (_bulletsFired < MAX_BULLETS) { 
             if (ks.IsKeyDown(Keys.Space) && !_previousKeyboardState.IsKeyDown(Keys.Space)) {
-                var bullet = new Bullet(_texture, _bulletSpawnPos, new Vector2(8, 8), _spaceship.Rotation);
+                var bullet = new Bullet(_texture, _bulletSpawnPos, new Vector2(_bulletSize, _bulletSize), _spaceship.Rotation);
                 bullet.Speed = 544f;
                 _bulletlist.Add(bullet);
                 _bulletsFired += 1;
