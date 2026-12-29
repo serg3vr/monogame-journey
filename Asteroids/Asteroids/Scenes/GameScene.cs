@@ -16,7 +16,7 @@ public class GameScene : Scene
 {
     private static readonly Random _random = new();
     private float _usableScreenWidth;
-    private const int TOTAL_ASTEROIDS = 4;
+    private const int TOTAL_ASTEROIDS = 1;
     private const float MIN_ASTEROID_SIZE = 32f;
     private const int MAX_BULLETS = 4;
 
@@ -259,7 +259,7 @@ public class GameScene : Scene
             _isGameOver = true;
         }
 
-        if (_asteroidList.Count == 0) {
+        if (_asteroidList.Count == 0 && !_isGameOver) {
             _youWon = true;
         }
 
