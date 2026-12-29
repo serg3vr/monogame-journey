@@ -16,8 +16,9 @@ public class GameScene : Scene
 {
     private static readonly Random _random = new();
     private float _usableScreenWidth;
-    private const int TOTAL_ASTEROIDS = 1;
+    private const int TOTAL_ASTEROIDS = 4;
     private const float MIN_ASTEROID_SIZE = 32f;
+    private const int MAX_BULLETS = 4;
 
     private static int ScoreForSize(float size) => size switch {
         >= 128 => 20,
@@ -56,6 +57,7 @@ public class GameScene : Scene
     private List<Asteroid> _asteroidsToAdd;
 
     private int lifes = 3;
+    private int _bulletsFired = 0;
 
     public GameScene(
         ContentManager contentManager,
@@ -148,7 +150,7 @@ public class GameScene : Scene
         KeyboardState ks = Keyboard.GetState();
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-        if (_isGameOver || _youWon || _isPause) {
+        if (_isGameOver || _youWon) {
             _restartButton.Update();
             return;
         }
@@ -158,6 +160,7 @@ public class GameScene : Scene
         }
 
         if (_isPause) {
+            _restartButton.Update();
             _previousKeyboardState = ks;
             return;
         }
@@ -188,10 +191,13 @@ public class GameScene : Scene
             _spaceship.Velocity *= MathF.Pow(0.01f, dt);
         }
 
-        if (ks.IsKeyDown(Keys.Space) && !_previousKeyboardState.IsKeyDown(Keys.Space)) {
-            var bullet = new Bullet(_texture, _bulletSpawnPos, new Vector2(8, 8), _spaceship.Rotation);
-            bullet.Speed = 650f;
-            _bulletlist.Add(bullet);
+        if (_bulletsFired < MAX_BULLETS) {
+            if (ks.IsKeyDown(Keys.Space) && !_previousKeyboardState.IsKeyDown(Keys.Space)) {
+                var bullet = new Bullet(_texture, _bulletSpawnPos, new Vector2(8, 8), _spaceship.Rotation);
+                bullet.Speed = 544f;
+                _bulletlist.Add(bullet);
+                _bulletsFired += 1;
+            }
         }
 
         float speed = _spaceship.Velocity.Length();
@@ -241,16 +247,19 @@ public class GameScene : Scene
             _asteroidsToAdd.Clear();
         }
 
-        _bulletlist.RemoveAll(bl => bl.ShouldBeDeleted);
+        _bulletlist.RemoveAll(bl => {
+            if (bl.ShouldBeDeleted) {
+                _bulletsFired -= 1;
+            }
+            return bl.ShouldBeDeleted;
+        });
         _asteroidList.RemoveAll(bl => bl.ShouldBeDeleted);
 
         if (lifes == 0) {
-            _isPause = true;
             _isGameOver = true;
         }
 
         if (_asteroidList.Count == 0) {
-            _isPause = true;
             _youWon = true;
         }
 
