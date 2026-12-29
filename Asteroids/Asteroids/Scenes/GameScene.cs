@@ -16,7 +16,7 @@ public class GameScene : Scene
 {
     private static readonly Random _random = new();
     private float _usableScreenWidth;
-    private const int TOTAL_ASTEROIDS = 1;
+    private const int TOTAL_ASTEROIDS = 4;
     private const float MIN_ASTEROID_SIZE = 32f;
     private const int MAX_BULLETS = 4;
 
@@ -39,7 +39,7 @@ public class GameScene : Scene
     private Button _restartButton;
     private Text _youWonText;
 
-    private float _moveTimer;
+    // private float _moveTimer;
     private SpriteFont _mediumFont;
 
     private Spaceship _spaceship;
@@ -56,7 +56,7 @@ public class GameScene : Scene
     private List<Asteroid> _asteroidList;
     private List<Asteroid> _asteroidsToAdd;
 
-    private int lifes = 3;
+    private int lives = 3;
     private int _bulletsFired = 0;
 
     public GameScene(
@@ -165,11 +165,11 @@ public class GameScene : Scene
             return;
         }
 
-        _moveTimer += dt;
+        // _moveTimer += dt;
 
-        if (_moveTimer >= 0.1f) {
-            _moveTimer = 0f;
-        }
+        // if (_moveTimer >= 0.1f) {
+        //     _moveTimer = 0f;
+        // }
 
         if (ks.IsKeyDown(Keys.A)) {
             _spaceship.Rotation -= 10 * dt;
@@ -223,7 +223,7 @@ public class GameScene : Scene
                 _scoreText.Value = _score.ToString();
                 CreateChildAsteroids(asteroid);
 
-                lifes -= 1;
+                lives -= 1;
                 continue;
             }
 
@@ -255,7 +255,7 @@ public class GameScene : Scene
         });
         _asteroidList.RemoveAll(bl => bl.ShouldBeDeleted);
 
-        if (lifes == 0) {
+        if (lives == 0) {
             _isGameOver = true;
         }
 
@@ -317,7 +317,7 @@ public class GameScene : Scene
 
         _scoreText.Draw(SpriteBatch);
 
-        for (int i = 0; i < lifes; i++) {
+        for (int i = 0; i < lives; i++) {
             var bounds = new Rectangle(32 + 40 * i, 72, _spaceship.Bounds.Width, _spaceship.Bounds.Height);
             SpriteBatch.Draw(_texture, bounds, Color.White);
         }

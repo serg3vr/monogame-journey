@@ -6,7 +6,7 @@ namespace Asteroids.Graphics.Core;
 
 public class Sprite
 {
-    public static bool DebugMode { get; set; } = true;
+    public static bool DebugMode { get; set; } = false;
     public static Texture2D DebugPixel { get; set; }
     private static readonly Color DebugColor = Color.LimeGreen;
 

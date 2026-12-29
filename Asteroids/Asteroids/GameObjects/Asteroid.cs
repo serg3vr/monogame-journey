@@ -58,6 +58,6 @@ public class Asteroid : Sprite
     public override void Draw(SpriteBatch spriteBatch)
     {
         DrawRotated(spriteBatch);
-        // base.DrawDebug(spriteBatch);
+        base.DrawDebug(spriteBatch);
     }
 }

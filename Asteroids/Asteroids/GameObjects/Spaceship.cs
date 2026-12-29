@@ -9,8 +9,6 @@ namespace Asteroids.GameObjects;
 public class Spaceship : Sprite
 {
     public Vector2 Acceleration { get; set; }
-    public float MaxAcceleration { get; set; }
-    public float MaxVelocity { get; set; }
     public bool IsInvulnerable { get; set; } = false;
     public float _maxInvunerableDuration = 2f;
     public float _maxInvunerableTimer = 0;
@@ -59,6 +57,6 @@ public class Spaceship : Sprite
         if (_isVisible) {
             DrawRotated(spriteBatch);
         }
-        // base.DrawDebug(spriteBatch);
+        base.DrawDebug(spriteBatch);
     }
 }

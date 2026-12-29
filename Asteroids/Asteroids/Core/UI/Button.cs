@@ -15,7 +15,6 @@ public class Button
     private MouseState _previousMouseState;
 
     public Action OnClick;
-    public Action OnHover;
 
     private bool _hovered = false;
 
@@ -45,13 +44,6 @@ public class Button
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        // var prevCursor = MouseCursor.Arrow
-        var b = 1;
-        // spriteBatch.Draw(_texture, new Rectangle(_bounds.Top - b, _bounds.Left - b, _bounds.Width + b * 2, _bounds.Height + b * 2), Color.Red);
-
-
-        // spriteBatch.Draw(Texture, new Rectangle(Bounds.X + 2, Bounds.Y + 2, Bounds.Width - 4, Bounds.Height - 4), SpriteColor);
-
         spriteBatch.Draw(_texture, _bounds, new Color(55, 71, 79));
 
         if (_hovered) {
