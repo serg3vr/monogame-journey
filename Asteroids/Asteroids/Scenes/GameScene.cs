@@ -59,6 +59,9 @@ public class GameScene : Scene
 
     private int lives = 3;
 
+    private Texture2D _spaceshipTexture;
+    private Texture2D _bulletTexture;
+
     public GameScene(
         ContentManager contentManager,
         GraphicsDevice graphicsDevice,
@@ -90,6 +93,8 @@ public class GameScene : Scene
 
         _smallFont = ContentManager.Load<SpriteFont>("fonts/small");
         _mediumFont = ContentManager.Load<SpriteFont>("fonts/medium");
+        _spaceshipTexture = ContentManager.Load<Texture2D>("images/Spaceship");
+        _bulletTexture = ContentManager.Load<Texture2D>("images/Bullet");
 
         _panel = new Panel(_texture, new Rectangle((int)_usableScreenWidth, 32, (int)_usableScreenWidth * 4, (int)_usableScreenWidth * 2));
         _restartButton = new Button(_texture, _mediumFont, new Rectangle(Globals.ScreenWidth / 2 - 140 / 2, 240, 140, 60), "Restart");
@@ -117,9 +122,9 @@ public class GameScene : Scene
             SceneManager.ChangeScene(new GameScene(ContentManager, GraphicsDevice, SpriteBatch, SceneManager));
         };
 
-        var size = new Vector2(32, 32);
+        var size = _spaceshipTexture.Bounds.Size.ToVector2() / 2;
         var center = new Vector2(Globals.ScreenWidth / 2 - size.X / 2, Globals.ScreenHeight / 2 - size.Y / 2);
-        _spaceship = new Spaceship(_texture, center, size);
+        _spaceship = new Spaceship(_spaceshipTexture, center, size);
         _spaceship.SpriteColor = Color.White;
 
         _scoreText = new Text(_smallFont, new Vector2(32, 32));
@@ -187,7 +192,7 @@ public class GameScene : Scene
 
         if (_bulletsFired < MAX_BULLETS) { 
             if (ks.IsKeyDown(Keys.Space) && !_previousKeyboardState.IsKeyDown(Keys.Space)) {
-                var bullet = new Bullet(_texture, _bulletSpawnPos, new Vector2(_bulletSize, _bulletSize), _spaceship.Rotation);
+                var bullet = new Bullet(_bulletTexture, _bulletSpawnPos, new Vector2(_bulletSize, _bulletSize), _spaceship.Rotation);
                 bullet.Speed = 544f;
                 _bulletlist.Add(bullet);
                 _bulletsFired += 1;
