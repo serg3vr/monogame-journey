@@ -9,6 +9,7 @@ using Asteroids.GameObjects;
 using System.Collections.Generic;
 using Asteroids.Core.UI;
 using Asteroids.Graphics.Core;
+using Asteroids.Core.Graphics.Particles;
 
 namespace Asteroids.Scenes;
 
