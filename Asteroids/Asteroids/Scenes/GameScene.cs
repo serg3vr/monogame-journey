@@ -62,6 +62,8 @@ public class GameScene : Scene
     private Texture2D _spaceshipTexture;
     private Texture2D _bulletTexture;
 
+    private ParticleSystem _particles;
+
     public GameScene(
         ContentManager contentManager,
         GraphicsDevice graphicsDevice,
@@ -82,6 +84,8 @@ public class GameScene : Scene
         _bulletlist = new List<Bullet>();
         _asteroidList = new List<Asteroid>();
         _asteroidsToAdd = new List<Asteroid>();
+
+        _particles = new ParticleSystem(GraphicsDevice);
     }
 
     public override void LoadContent()
@@ -237,9 +241,12 @@ public class GameScene : Scene
                     _score += ScoreForSize(asteroid.Size.X);
                     _scoreText.Value = _score.ToString();
                     CreateChildAsteroids(asteroid);
+                    _particles.Explode(asteroid.Position, (int)asteroid.Size.X, Color.White);
                 }
             }
         }
+
+        _particles.Update(dt);
 
         if (_asteroidsToAdd.Count > 0) {
             _asteroidList.AddRange(_asteroidsToAdd);
@@ -295,6 +302,8 @@ public class GameScene : Scene
         foreach (var al in _asteroidList) {
             al.Draw(SpriteBatch);
         }
+
+        _particles.Draw(SpriteBatch);
 
         if (_isGameOver) {
             _panel.Draw(SpriteBatch);
